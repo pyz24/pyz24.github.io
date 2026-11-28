@@ -13,8 +13,6 @@ body{background:var(--bg);color:var(--bone);font-family:system-ui,'Segoe UI',san
 .mono{font-family:ui-monospace,'Courier New',monospace;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem}
 .giant{font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
 .sq{display:inline-block;width:.14em;height:.14em;background:var(--lav);margin-left:.08em}
-.frame{position:fixed;inset:14px;border:1px solid rgba(242,240,234,.14);pointer-events:none;z-index:40}
-.plus{position:fixed;font-family:ui-monospace,monospace;color:rgba(242,240,234,.5);z-index:41;pointer-events:none;font-size:14px}
 .btn-solid{display:inline-block;background:var(--bone);color:#0f0c1a;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.9rem 1.6rem;font-size:.85rem}
 .btn-line{display:inline-block;border:1px solid rgba(242,240,234,.6);color:var(--bone);font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.9rem 1.6rem;font-size:.85rem;transition:.25s}
 .btn-line:hover{background:var(--bone);color:#0f0c1a}
@@ -32,11 +30,6 @@ body{background:var(--bg);color:var(--bone);font-family:system-ui,'Segoe UI',san
 </style>
 </head>
 <body class="antialiased">
-<div class="frame"></div>
-<span class="plus" style="top:6px;left:10px">+</span>
-<span class="plus" style="top:6px;right:10px">+</span>
-<span class="plus" style="bottom:6px;left:10px">+</span>
-<span class="plus" style="bottom:6px;right:10px">+</span>
 
 <nav class="fixed top-0 left-0 right-0 z-50 mix-blend-difference">
 <div class="flex items-center justify-between px-8 md:px-14 py-6">
