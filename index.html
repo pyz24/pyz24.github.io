@@ -27,6 +27,9 @@ body{background:var(--bg);color:var(--bone);font-family:system-ui,'Segoe UI',san
 .hl{background:var(--bone);color:#0f0c1a;padding:.05em .35em;border-radius:999px;font-weight:600;white-space:nowrap}
 .chip{border:1px solid rgba(242,240,234,.35);padding:.45rem 1rem;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase}
 .rot{display:inline-block;min-width:11ch}
+.make-list{list-style:none;margin:0;padding:0}
+.make-list li{display:block;width:fit-content;max-width:100%;line-height:1.3;padding:.12em .25em;margin:.06em 0;border:1px solid transparent;color:#55555f;transition:color .4s,border-color .4s;box-sizing:border-box}
+.make-list li.active{color:#f2f0ea;border-color:#b7a6ff}
 </style>
 </head>
 <body class="antialiased">
@@ -174,10 +177,10 @@ body{background:var(--bg);color:var(--bone);font-family:system-ui,'Segoe UI',san
 <div class="md:col-span-7">
 <p class="text-3xl md:text-5xl font-semibold leading-tight">Hi, I'm Afis. Kreator dari Tegal yang memperlakukan AI sebagai partner kreatif, bukan jalan pintas.</p>
 <p class="mono text-[#9c9ca6] mt-10 mb-3">I make —</p>
-<ul class="giant" style="font-size:clamp(26px,3.6vw,48px)">
-<li class="text-[#55555f]">Konten YouTube</li>
-<li style="border:1px solid #b7a6ff;padding:.05em .2em;display:inline-block">Konten AI</li>
-<li class="text-[#55555f]">Situs Web</li>
+<ul class="giant make-list" style="font-size:clamp(26px,3.6vw,48px)">
+<li>Konten YouTube</li>
+<li class="active">Konten AI</li>
+<li>Situs Web</li>
 </ul>
 <p class="text-lg text-[#c9c7c0] mt-10 max-w-xl">Dunia belum pernah bergerak <span class="hl">secepat ini.</span> AI bisa membuat hampir apa saja dalam hitungan detik — tapi yang langka justru <span class="hl">bagian manusianya.</span> Itu yang saya bawa ke setiap karya: riset yang serius, eksekusi yang cepat, hasil yang personal. <span class="hl">Dua-duanya bisa.</span></p>
 </div>
@@ -230,6 +233,8 @@ body{background:var(--bg);color:var(--bone);font-family:system-ui,'Segoe UI',san
 <script>
 var words=['Riset YouTube','Konten AI','Situs Web','Script Video'],i=0;
 setInterval(function(){i=(i+1)%words.length;document.getElementById('rot').textContent=words[i]},2200);
+var makeItems=document.querySelectorAll('.make-list li'),makeIdx=1;
+setInterval(function(){makeItems[makeIdx].classList.remove('active');makeIdx=(makeIdx+1)%makeItems.length;makeItems[makeIdx].classList.add('active')},1800);
 function tick(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};
 document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes());
 document.getElementById('tc').textContent='00:'+p(d.getMinutes())+':'+p(d.getSeconds())+':'+p(Math.floor(d.getMilliseconds()/40));}
