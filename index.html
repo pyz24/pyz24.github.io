@@ -3,127 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Nur Afis Siswanto · Kreator Konten & Web</title>
+<title>Afis Siswanto · Kreator Konten & Web</title>
 <meta name="description" content="Portofolio Muhammad Nur Afis Siswanto — kreator konten dan pegiat web dari Tegal.">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-body{background:linear-gradient(160deg,#020610,#04122b 55%,#00040a)}
-.bubble{display:inline-block;padding:.7rem 1.7rem;border-radius:999px;background:rgba(80,170,255,.12);border:1px solid rgba(140,200,255,.45);color:#dff1ff;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,60,140,.35);font-weight:600;transition:.25s}
-.bubble:hover{background:rgba(80,170,255,.3);transform:translateY(-2px)}
-.chip{padding:.45rem 1.1rem;border-radius:999px;background:rgba(80,170,255,.1);border:1px solid rgba(140,200,255,.35);font-size:.9rem}
-.hl{color:#7cc4ff;font-weight:600}
-.workrow{transition:.2s}
-.workrow:hover{padding-left:.8rem;color:#7cc4ff}
+:root{--bg:#0f0c1a;--bone:#f2f0ea;--grey:#9c9ca6;--lav:#b7a6ff}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--bone);font-family:system-ui,'Segoe UI',sans-serif;overflow-x:hidden}
+.mono{font-family:ui-monospace,'Courier New',monospace;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem}
+.giant{font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+.sq{display:inline-block;width:.14em;height:.14em;background:var(--lav);margin-left:.08em}
+.frame{position:fixed;inset:14px;border:1px solid rgba(242,240,234,.14);pointer-events:none;z-index:40}
+.plus{position:fixed;font-family:ui-monospace,monospace;color:rgba(242,240,234,.5);z-index:41;pointer-events:none;font-size:14px}
+.btn-solid{display:inline-block;background:var(--bone);color:#0f0c1a;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.9rem 1.6rem;font-size:.85rem}
+.btn-line{display:inline-block;border:1px solid rgba(242,240,234,.6);color:var(--bone);font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.9rem 1.6rem;font-size:.85rem;transition:.25s}
+.btn-line:hover{background:var(--bone);color:#0f0c1a}
+.svcrow{transition:.25s;cursor:pointer}
+.svcrow:hover{background:#e9e9e9;color:#0f0c1a}
+.svcrow:hover .svct{color:#0f0c1a}
+.svcrow:hover .svcd{color:#333}
+.marquee{display:flex;gap:0;white-space:nowrap;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.halftone{background-image:radial-gradient(rgba(242,240,234,.85) 1.2px,transparent 1.3px);background-size:7px 7px;-webkit-background-clip:text;background-clip:text;color:transparent}
+.figpanel{display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#1b1440,#0f0c1a 60%);border:1px solid rgba(242,240,234,.15);min-height:340px}
+.hl{background:var(--bone);color:#0f0c1a;padding:.05em .35em;border-radius:999px;font-weight:600;white-space:nowrap}
+.chip{border:1px solid rgba(242,240,234,.35);padding:.45rem 1rem;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase}
+.rot{display:inline-block;min-width:11ch}
 </style>
 </head>
-<body class="text-slate-100 antialiased" style="font-family:system-ui,'Segoe UI',sans-serif">
-<div class="max-w-4xl mx-auto px-6">
+<body class="antialiased">
+<div class="frame"></div>
+<span class="plus" style="top:6px;left:10px">+</span>
+<span class="plus" style="top:6px;right:10px">+</span>
+<span class="plus" style="bottom:6px;left:10px">+</span>
+<span class="plus" style="bottom:6px;right:10px">+</span>
 
-<nav class="flex items-center justify-between py-6">
-<div class="font-extrabold tracking-wide text-lg">AFIS<span class="text-sky-400">.</span></div>
-<div class="space-x-5 text-[15px] text-slate-400">
-<a class="hover:text-white" href="#work">Work</a>
-<a class="hover:text-white" href="#services">Services</a>
-<a class="hover:text-white" href="#about">About</a>
-<a class="hover:text-white" href="#kontak">Kontak</a>
+<nav class="fixed top-0 left-0 right-0 z-50 mix-blend-difference">
+<div class="flex items-center justify-between px-8 md:px-14 py-6">
+<a href="#" class="text-2xl font-extrabold">AS.</a>
+<div class="mono hidden md:flex gap-8 text-[.72rem]">
+<a href="#work" class="hover:text-[#b7a6ff]">Work</a>
+<a href="#services" class="hover:text-[#b7a6ff]">Services</a>
+<a href="#about" class="hover:text-[#b7a6ff]">About</a>
+<a href="#kontak" class="hover:text-[#b7a6ff]">Contact</a>
+</div>
+<a href="https://www.instagram.com/noorpyz" class="mono border border-white/50 px-4 py-2">IG ↗</a>
 </div>
 </nav>
 
-<header class="pt-10 pb-14">
-<img src="profil.jpg" alt="Foto profil Muhammad Nur Afis Siswanto" class="w-24 h-24 rounded-full object-cover border-2 border-sky-300/50 shadow-[0_0_34px_rgba(30,144,255,.5)] mb-6">
-<p class="text-sky-400 tracking-[.25em] text-sm uppercase mb-5">Riset YouTube · Video · Web &amp; AI</p>
-<h1 class="text-5xl md:text-6xl font-extrabold leading-[1.08]">Saya bikin konten, video &amp; web <span class="text-slate-500">dengan rasa manusia,</span> secepat AI.</h1>
-<p class="mt-6 text-lg text-slate-300 max-w-xl">Muhammad Nur Afis Siswanto — kreator konten dan pegiat web dari Tegal, Jawa Tengah.</p>
-<div class="flex flex-wrap gap-3 mt-8">
-<a class="bubble" href="#work">Lihat Karya</a>
-<a class="bubble" href="https://www.instagram.com/noorpyz">Instagram</a>
-<a class="bubble" href="https://github.com/pyz24">GitHub</a>
+<header class="min-h-screen flex flex-col justify-between px-8 md:px-14 pt-28 pb-8">
+<div class="mono text-[#9c9ca6]">/ Riset YouTube / Video / Web &amp; AI</div>
+<div>
+<p class="mono text-[#b7a6ff] mb-3">Muhammad Nur Afis Siswanto — Tegal, ID</p>
+<h1 class="giant" style="font-size:clamp(56px,11.5vw,168px)">I'M AFIS<br>SISWANTO<span class="sq"></span></h1>
 </div>
-<p class="mt-10 text-slate-400">Dirancang dengan mata. <span class="text-slate-200 font-semibold">Diskalakan dengan AI.</span></p>
+<div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+<p class="text-xl md:text-2xl max-w-md text-[#e8e6df]">Saya bikin konten, video dan web dengan rasa manusia, secepat AI.</p>
+<div class="flex gap-3">
+<a class="btn-solid" href="#work">See The Work ↓</a>
+<a class="btn-line" href="#about">About Me</a>
+</div>
+</div>
+<div class="mono text-[#9c9ca6] flex items-center gap-4 pt-6">
+<span id="tc">00:00:00:00</span>
+<span class="flex-1 h-px bg-white/25 relative"><span id="prog" class="absolute left-0 top-0 h-px bg-[#b7a6ff]" style="width:5%"></span></span>
+<span>01/04 — Identity</span>
+<span class="hidden md:inline">TGL 6.92S 109.13E</span>
+</div>
 </header>
 
-<section id="work" class="py-12 border-t border-sky-200/10">
-<p class="text-sky-400 text-sm tracking-[.25em] uppercase">01 · Selected Work</p>
-<h2 class="text-3xl font-bold mt-2 mb-3">Karya Pilihan</h2>
-<p class="text-slate-300 max-w-xl mb-4">Proyek-proyek pilihan yang saya bangun dan jalankan sendiri.</p>
-
-<div class="divide-y divide-sky-200/10">
-<a href="https://github.com/pyz24" class="workrow flex items-baseline gap-4 py-4"><span class="text-sky-400 font-bold text-sm">01</span><span class="text-xl font-bold">AI Studio</span><span class="ml-auto text-slate-400 text-sm hidden sm:block">Web app</span></a>
-<a href="https://pyz24.github.io" class="workrow flex items-baseline gap-4 py-4"><span class="text-sky-400 font-bold text-sm">02</span><span class="text-xl font-bold">whenya.is-a.dev</span><span class="ml-auto text-slate-400 text-sm hidden sm:block">Situs pribadi</span></a>
-<a href="https://www.instagram.com/noorpyz" class="workrow flex items-baseline gap-4 py-4"><span class="text-sky-400 font-bold text-sm">03</span><span class="text-xl font-bold">Riset Konten YouTube</span><span class="ml-auto text-slate-400 text-sm hidden sm:block">Riset &amp; strategi</span></a>
+<section id="work" class="px-8 md:px-14 py-24">
+<div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+<h2 class="giant" style="font-size:clamp(44px,8.5vw,124px)">Selected<br>Work<span class="sq"></span></h2>
+<p class="text-[#9c9ca6] max-w-xs md:text-right">Proyek pilihan di konten, web, dan riset. Buka untuk cerita lengkapnya.</p>
+</div>
+<div class="mono text-[#9c9ca6] mt-10 flex flex-wrap gap-x-6 gap-y-2">
+<span class="text-[#f2f0ea]">Jump to a project</span>
+<a href="#w1" class="hover:text-[#b7a6ff]">01 AI Studio</a>
+<a href="#w2" class="hover:text-[#b7a6ff]">02 whenya.is-a.dev</a>
+<a href="#w3" class="hover:text-[#b7a6ff]">03 Riset YouTube</a>
 </div>
 
-<div class="grid md:grid-cols-3 gap-4 mt-8">
-<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-5">
-<p class="text-sky-400 text-sm font-bold">01 / 03</p>
-<h3 class="font-bold text-lg mt-1">AI Studio</h3>
-<p class="text-slate-400 text-sm mt-2">Type<br><span class="text-slate-200">Web app serbaguna</span></p>
-<p class="text-slate-400 text-sm mt-2">Services<br><span class="text-slate-200">Gambar AI, Script, Riset YouTube, Perencana video</span></p>
-<p class="text-slate-300 text-sm mt-3">Studio web untuk membuat gambar AI, menulis script, riset YouTube, dan merencanakan video dari satu tempat.</p>
+<article id="w1" class="grid md:grid-cols-12 gap-8 mt-20 items-center">
+<div class="md:col-span-4">
+<p class="mono text-[#b7a6ff]">01 / 03</p>
+<h3 class="giant mt-3" style="font-size:clamp(34px,4.5vw,62px)">AI Studio</h3>
+<p class="mono text-[#9c9ca6] mt-6">Type</p>
+<p>Web app serbaguna</p>
+<p class="mono text-[#9c9ca6] mt-4">Services</p>
+<p>Gambar AI, Script, Riset, Perencana video</p>
+<p class="text-[#9c9ca6] mt-5">Studio web untuk membuat gambar AI, menulis script, riset YouTube, dan merencanakan video — semua dari satu tempat.</p>
+<a class="btn-line mt-7" href="https://github.com/pyz24">View Case</a>
 </div>
-<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-5">
-<p class="text-sky-400 text-sm font-bold">02 / 03</p>
-<h3 class="font-bold text-lg mt-1">whenya.is-a.dev</h3>
-<p class="text-slate-400 text-sm mt-2">Type<br><span class="text-slate-200">Situs pribadi</span></p>
-<p class="text-slate-400 text-sm mt-2">Services<br><span class="text-slate-200">GitHub Pages, Domain komunitas is-a.dev</span></p>
-<p class="text-slate-300 text-sm mt-3">Situs portofolio ini — dibangun ringan dengan GitHub Pages dan domain gratis dari komunitas is-a.dev.</p>
+<div class="md:col-span-8">
+<div class="figpanel"><span class="giant text-center" style="font-size:clamp(40px,6vw,88px)">AI<br>Studio<span class="sq"></span></span></div>
+<p class="mono text-[#9c9ca6] mt-3">Fig. 01 — AI Studio / web app</p>
 </div>
-<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-5">
-<p class="text-sky-400 text-sm font-bold">03 / 03</p>
-<h3 class="font-bold text-lg mt-1">Riset Konten YouTube</h3>
-<p class="text-slate-400 text-sm mt-2">Type<br><span class="text-slate-200">Riset &amp; strategi konten</span></p>
-<p class="text-slate-400 text-sm mt-2">Services<br><span class="text-slate-200">Riset niche, Analisis channel, Ide video</span></p>
-<p class="text-slate-300 text-sm mt-3">Riset niche, analisis channel, dan perumusan ide video berbasis data untuk pengembangan channel.</p>
+</article>
+
+<article id="w2" class="grid md:grid-cols-12 gap-8 mt-24 items-center">
+<div class="md:col-span-8 order-2 md:order-1">
+<img src="vespa.jpg" alt="Afis di atas Vespa biru muda di depan warung SORE IN" loading="lazy" class="w-full border border-white/15" style="max-height:520px;object-fit:cover">
+<p class="mono text-[#9c9ca6] mt-3">Fig. 02 — Pemiliknya / di atas Vespa biru, SORE IN</p>
+</div>
+<div class="md:col-span-4 order-1 md:order-2">
+<p class="mono text-[#b7a6ff]">02 / 03</p>
+<h3 class="giant mt-3" style="font-size:clamp(34px,4.5vw,62px)">whenya.is-a.dev</h3>
+<p class="mono text-[#9c9ca6] mt-6">Type</p>
+<p>Situs pribadi</p>
+<p class="mono text-[#9c9ca6] mt-4">Services</p>
+<p>GitHub Pages, Domain komunitas</p>
+<p class="text-[#9c9ca6] mt-5">Situs portofolio ini — rumah saya di internet, dibangun dengan GitHub Pages dan domain gratis dari komunitas is-a.dev.</p>
+<a class="btn-line mt-7" href="https://pyz24.github.io">View Case</a>
+</div>
+</article>
+
+<article id="w3" class="grid md:grid-cols-12 gap-8 mt-24 items-center">
+<div class="md:col-span-4">
+<p class="mono text-[#b7a6ff]">03 / 03</p>
+<h3 class="giant mt-3" style="font-size:clamp(34px,4.5vw,62px)">Riset YouTube</h3>
+<p class="mono text-[#9c9ca6] mt-6">Type</p>
+<p>Riset &amp; strategi konten</p>
+<p class="mono text-[#9c9ca6] mt-4">Services</p>
+<p>Riset niche, Analisis channel, Ide video</p>
+<p class="text-[#9c9ca6] mt-5">Riset niche, analisis channel, dan perumusan ide video berbasis data untuk pengembangan channel — bukan tebakan.</p>
+<a class="btn-line mt-7" href="https://www.instagram.com/noorpyz">View Case</a>
+</div>
+<div class="md:col-span-8">
+<div class="figpanel"><span class="giant text-center" style="font-size:clamp(40px,6vw,88px)">Riset<br>Data<span class="sq"></span></span></div>
+<p class="mono text-[#9c9ca6] mt-3">Fig. 03 — Riset YouTube / berbasis data</p>
+</div>
+</article>
+</section>
+
+<section id="services" class="py-24">
+<div class="px-8 md:px-14">
+<p class="mono text-[#9c9ca6]">04 · Services</p>
+<h2 class="giant mt-3" style="font-size:clamp(44px,8.5vw,124px)">What I Do<span class="sq"></span></h2>
+<p class="text-[#9c9ca6] max-w-xl mt-4">Saya meriset, menulis, dan membangun — semua yang dibutuhkan sebuah channel untuk bergerak secepat dunia sekarang.</p>
+</div>
+<div class="mt-12 border-t border-white/12">
+<div class="svcrow grid md:grid-cols-12 items-center gap-3 px-8 md:px-14 py-7 border-b border-white/12">
+<span class="mono md:col-span-1">01</span>
+<h3 class="svct giant md:col-span-6 text-[#6e6e78]" style="font-size:clamp(30px,4.8vw,64px)">Riset YouTube</h3>
+<p class="svcd md:col-span-4 text-[#9c9ca6]">Riset niche &amp; analisis channel berbasis data.<br><span class="mono">Niche · Kompetitor · Ide Video</span></p>
+<span class="md:col-span-1 text-right text-2xl">↗</span>
+</div>
+<div class="svcrow grid md:grid-cols-12 items-center gap-3 px-8 md:px-14 py-7 border-b border-white/12">
+<span class="mono md:col-span-1">02</span>
+<h3 class="svct giant md:col-span-6 text-[#6e6e78]" style="font-size:clamp(30px,4.8vw,64px)">Script &amp; Video</h3>
+<p class="svcd md:col-span-4 text-[#9c9ca6]">Script dan storyboard yang siap diproduksi.<br><span class="mono">Script · Storyboard · Planning</span></p>
+<span class="md:col-span-1 text-right text-2xl">↗</span>
+</div>
+<div class="svcrow grid md:grid-cols-12 items-center gap-3 px-8 md:px-14 py-7 border-b border-white/12">
+<span class="mono md:col-span-1">03</span>
+<h3 class="svct giant md:col-span-6 text-[#6e6e78]" style="font-size:clamp(30px,4.8vw,64px)">Konten AI</h3>
+<p class="svcd md:col-span-4 text-[#9c9ca6]">Visual AI yang diarahkan, diselesaikan dengan tangan.<br><span class="mono">Gambar AI · Workflow · Kurasi</span></p>
+<span class="md:col-span-1 text-right text-2xl">↗</span>
+</div>
+<div class="svcrow grid md:grid-cols-12 items-center gap-3 px-8 md:px-14 py-7 border-b border-white/12">
+<span class="mono md:col-span-1">04</span>
+<h3 class="svct giant md:col-span-6 text-[#6e6e78]" style="font-size:clamp(30px,4.8vw,64px)">Web</h3>
+<p class="svcd md:col-span-4 text-[#9c9ca6]">Situs cepat dan ringan, dari sketsa sampai live.<br><span class="mono">HTML · Tailwind · GitHub Pages</span></p>
+<span class="md:col-span-1 text-right text-2xl">↗</span>
+</div>
+</div>
+<div class="overflow-hidden mt-16 border-y border-white/12 py-5">
+<div class="marquee giant" style="font-size:clamp(34px,5.5vw,76px)">
+<span class="pr-8">Stack — AI Tools · GitHub · Tailwind · YouTube Studio · Editing Video · Riset Data ·&nbsp;</span>
+<span class="pr-8">Stack — AI Tools · GitHub · Tailwind · YouTube Studio · Editing Video · Riset Data ·&nbsp;</span>
 </div>
 </div>
 </section>
 
-<section id="services" class="py-12 border-t border-sky-200/10">
-<p class="text-sky-400 text-sm tracking-[.25em] uppercase">02 · Services</p>
-<h2 class="text-3xl font-bold mt-2 mb-3">What I Do</h2>
-<p class="text-slate-300 max-w-xl mb-6">Saya meriset, menulis, dan membangun: semua yang dibutuhkan sebuah channel dan brand untuk bergerak secepat dunia sekarang.</p>
-<div class="grid md:grid-cols-2 gap-4">
-<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-6"><p class="text-sky-400 font-bold text-sm">01</p><h3 class="font-bold text-xl mt-1">Riset YouTube</h3><p class="text-slate-300 mt-2">Riset niche dan analisis channel berbasis data, bukan tebakan.</p><p class="text-slate-500 text-sm mt-3">Riset niche, Analisis kompetitor, Ide video</p></div>
-<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-6"><p class="text-sky-400 font-bold text-sm">02</p><h3 class="font-bold text-xl mt-1">Script &amp; Video</h3><p class="text-slate-300 mt-2">Script, storyboard, dan rencana produksi yang siap eksekusi.</p><p class="text-slate-500 text-sm mt-3">Script, Storyboard, Perencanaan video</p></div>
-<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-6"><p class="text-sky-400 font-bold text-sm">03</p><h3 class="font-bold text-xl mt-1">Konten AI</h3><p class="text-slate-300 mt-2">Visual dan konten AI yang diarahkan, lalu diselesaikan dengan tangan.</p><p class="text-slate-500 text-sm mt-3">Gambar AI, Tools AI, Kurasi</p></div>
-<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-6"><p class="text-sky-400 font-bold text-sm">04</p><h3 class="font-bold text-xl mt-1">Web</h3><p class="text-slate-300 mt-2">Situs portofolio dan landing page yang cepat dibuka di mana saja.</p><p class="text-slate-500 text-sm mt-3">HTML, CSS, GitHub Pages</p></div>
+<section id="about" class="px-8 md:px-14 py-24">
+<div class="grid md:grid-cols-12 gap-10">
+<div class="md:col-span-7">
+<p class="text-3xl md:text-5xl font-semibold leading-tight">Hi, I'm Afis. Kreator dari Tegal yang memperlakukan AI sebagai partner kreatif, bukan jalan pintas.</p>
+<p class="mono text-[#9c9ca6] mt-10 mb-3">I make —</p>
+<ul class="giant" style="font-size:clamp(26px,3.6vw,48px)">
+<li class="text-[#55555f]">Konten YouTube</li>
+<li style="border:1px solid #b7a6ff;padding:.05em .2em;display:inline-block">Konten AI</li>
+<li class="text-[#55555f]">Situs Web</li>
+</ul>
+<p class="text-lg text-[#c9c7c0] mt-10 max-w-xl">Dunia belum pernah bergerak <span class="hl">secepat ini.</span> AI bisa membuat hampir apa saja dalam hitungan detik — tapi yang langka justru <span class="hl">bagian manusianya.</span> Itu yang saya bawa ke setiap karya: riset yang serius, eksekusi yang cepat, hasil yang personal. <span class="hl">Dua-duanya bisa.</span></p>
 </div>
-<p class="text-sky-400 text-sm tracking-[.25em] uppercase mt-10 mb-3">Stack · Daily Drivers</p>
-<div class="flex flex-wrap gap-2.5">
-<span class="chip">AI Tools</span><span class="chip">GitHub</span><span class="chip">HTML &amp; CSS</span><span class="chip">Tailwind CSS</span><span class="chip">YouTube Studio</span><span class="chip">Editing Video</span>
+<div class="md:col-span-5">
+<figure class="relative border border-[#b7a6ff]/60 p-2">
+<img src="profil.jpg" alt="Logo profil Afis" class="w-16 h-16 absolute -top-8 right-4 border border-white/30 bg-[#0f0c1a] p-1">
+<img src="vespa.jpg" alt="Afis di atas Vespa biru muda di depan SORE IN" loading="lazy" class="w-full" style="filter:grayscale(35%)">
+<figcaption class="mono text-[#9c9ca6] flex justify-between pt-3"><span>Afis / Portrait — SORE IN, malam hari</span><span>675 × 900</span></figcaption>
+</figure>
 </div>
-</section>
-
-<section id="about" class="py-12 border-t border-sky-200/10">
-<p class="text-sky-400 text-sm tracking-[.25em] uppercase">03 · About</p>
-<h2 class="text-3xl font-bold mt-2 mb-6">Tentang Saya</h2>
-<img src="vespa.jpg" alt="Afis di atas Vespa biru muda di depan warung SORE IN" loading="lazy" class="w-full max-w-md rounded-2xl border border-sky-200/30 shadow-[0_12px_34px_rgba(0,60,140,.45)] mb-3">
-<p class="text-slate-400 text-sm mb-8">Tegal, Indonesia — di atas Vespa biru, depan SORE IN. <a class="text-sky-400" href="https://www.instagram.com/p/DfmiVdWkrix/">Lihat postingannya</a></p>
-<p class="text-2xl font-semibold leading-snug max-w-2xl">Halo, saya Afis. Kreator dari Tegal yang memperlakukan AI sebagai partner kreatif, bukan jalan pintas.</p>
-<p class="text-slate-300 mt-5 max-w-2xl">Dunia bergerak cepat: AI bisa membuat hampir apa saja dalam hitungan detik. Tapi yang langka justru <span class="hl">bagian manusianya</span> — rasa, cerita, dan kepercayaan. Itu yang saya bawa ke setiap karya: <span class="hl">riset yang serius</span>, <span class="hl">eksekusi yang cepat</span>, dan hasil yang tetap terasa personal.</p>
-<div class="grid md:grid-cols-2 gap-8 mt-10">
-<div>
-<h3 class="font-bold text-lg mb-3">Fokus</h3>
-<ul class="text-slate-300 space-y-1.5"><li>Riset niche YouTube</li><li>Produksi konten video</li><li>Workflow AI</li><li>Proyek web pribadi</li></ul>
 </div>
-<div>
-<h3 class="font-bold text-lg mb-3">Tools</h3>
-<ul class="text-slate-300 space-y-1.5"><li>AI Tools</li><li>GitHub &amp; GitHub Pages</li><li>HTML, CSS, Tailwind</li><li>YouTube Studio</li></ul>
-</div>
+<div class="grid md:grid-cols-3 gap-10 mt-16">
+<div><p class="mono text-[#b7a6ff] mb-4">Fokus</p><ul class="space-y-2 text-[#c9c7c0]"><li>Riset niche YouTube</li><li>Produksi konten video</li><li>Workflow AI</li><li>Proyek web pribadi</li></ul></div>
+<div><p class="mono text-[#b7a6ff] mb-4">Disiplin</p><ul class="space-y-2 text-[#c9c7c0]"><li>Riset &amp; strategi</li><li>Penulisan script</li><li>Konten AI</li><li>Web dasar</li></ul></div>
+<div><p class="mono text-[#b7a6ff] mb-4">Tools</p><div class="flex flex-wrap gap-2"><span class="chip">AI Tools</span><span class="chip">GitHub</span><span class="chip">Tailwind</span><span class="chip">YouTube Studio</span></div></div>
 </div>
 </section>
 
-<section id="kontak" class="py-12 border-t border-sky-200/10">
-<p class="text-sky-400 text-sm tracking-[.25em] uppercase">04 · Kontak</p>
-<h2 class="text-3xl font-bold mt-2 mb-4">Ngobrol Yuk</h2>
-<p class="text-slate-300">GitHub: <a class="text-sky-400" href="https://github.com/pyz24">github.com/pyz24</a><br>Instagram: <a class="text-sky-400" href="https://www.instagram.com/noorpyz">@noorpyz</a><br>Email: <a class="text-sky-400" href="mailto:afiszee@gmail.com">afiszee@gmail.com</a></p>
-<div class="flex flex-wrap gap-3 mt-7">
-<a class="bubble" href="mailto:afiszee@gmail.com">Kirim Email</a>
-<a class="bubble" href="https://www.instagram.com/noorpyz">DM Instagram</a>
+<div class="overflow-hidden border-y border-white/12 py-4">
+<div class="marquee giant" style="font-size:clamp(30px,5vw,68px)">
+<span class="pr-6">Konten <span style="color:#b7a6ff">▪</span> Video <span style="color:#b7a6ff">▪</span> Web &amp; AI <span style="color:#b7a6ff">▪</span>&nbsp;</span>
+<span class="pr-6">Konten <span style="color:#b7a6ff">▪</span> Video <span style="color:#b7a6ff">▪</span> Web &amp; AI <span style="color:#b7a6ff">▪</span>&nbsp;</span>
+</div>
+</div>
+
+<section id="kontak" class="px-8 md:px-14 pt-24 pb-10">
+<h2 class="giant" style="font-size:clamp(42px,8.5vw,120px)">Giliran<br>Kamu<span class="sq"></span></h2>
+<div class="flex flex-col md:flex-row md:justify-between gap-6 mt-6">
+<p class="text-[#9c9ca6] max-w-sm">Kolaborasi, proyek, atau sekadar say hi — frame berikutnya bisa jadi punya kamu.</p>
+<p class="mono text-[#9c9ca6]">Available for — <span class="rot text-[#f2f0ea] border border-white/50 rounded-full px-4 py-1.5" id="rot">Riset YouTube</span></p>
+</div>
+<a href="mailto:afiszee@gmail.com" class="giant block mt-12 hover:text-[#b7a6ff] transition" style="font-size:clamp(30px,6.2vw,86px)">afiszee@gmail.com</a>
+<div class="mono flex flex-col md:flex-row gap-3 md:gap-10 mt-12 text-[#c9c7c0]">
+<a href="https://www.instagram.com/noorpyz" class="hover:text-[#b7a6ff]">IG ↗ @noorpyz</a>
+<a href="https://github.com/pyz24" class="hover:text-[#b7a6ff]">GH ↗ pyz24</a>
+<a href="mailto:afiszee@gmail.com" class="hover:text-[#b7a6ff]">@ ↗ Write an email</a>
 </div>
 </section>
 
-<footer class="text-center text-slate-500 text-sm py-10 border-t border-sky-200/10">© 2026 Muhammad Nur Afis Siswanto — Dibangun dengan love</footer>
+<footer class="px-8 md:px-14 pb-10">
+<h2 class="giant halftone text-center select-none" style="font-size:clamp(44px,10.5vw,150px)">Afis Siswanto.</h2>
+<p class="mono text-center text-[#9c9ca6] mt-4">Kreator Konten &amp; Web / Human Taste × AI Speed</p>
+<div class="mono flex flex-col md:flex-row justify-between gap-2 mt-10 text-[#9c9ca6]">
+<span>© 2026 Muhammad Nur Afis Siswanto</span>
+<span>Dibangun dengan love · TGL <span id="clock">--:--</span></span>
+<a href="#" class="hover:text-[#b7a6ff]">Back to top ↑</a>
 </div>
+</footer>
+
+<script>
+var words=['Riset YouTube','Konten AI','Situs Web','Script Video'],i=0;
+setInterval(function(){i=(i+1)%words.length;document.getElementById('rot').textContent=words[i]},2200);
+function tick(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};
+document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes());
+document.getElementById('tc').textContent='00:'+p(d.getMinutes())+':'+p(d.getSeconds())+':'+p(Math.floor(d.getMilliseconds()/40));}
+setInterval(tick,250);tick();
+addEventListener('scroll',function(){var h=document.documentElement;var pc=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById('prog').style.width=Math.max(5,pc)+'%'});
+</script>
 </body>
 </html>
