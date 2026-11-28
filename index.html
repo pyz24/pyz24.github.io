@@ -9,7 +9,7 @@
 body{background:radial-gradient(1200px 600px at 80% -10%,#123a6b 0%,transparent 60%),radial-gradient(1000px 500px at 10% 110%,#0b2a52 0%,transparent 55%),linear-gradient(160deg,#020610 0%,#04122b 55%,#00040a 100%);color:#e8f1ff;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;min-height:100vh}
 .wrap{max-width:880px;margin:0 auto;padding:24px}
 header{text-align:center;padding:72px 16px 44px}
-.avatar{width:118px;height:118px;border-radius:50%;background:linear-gradient(135deg,#1e90ff,#00bfff);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:#fff;margin:0 auto 22px;box-shadow:0 0 44px rgba(30,144,255,.55);border:2px solid rgba(255,255,255,.35)}
+.avatar{width:118px;height:118px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 22px;box-shadow:0 0 44px rgba(30,144,255,.55);border:2px solid rgba(255,255,255,.35)}
 h1{font-size:34px;margin-bottom:6px;text-shadow:0 2px 18px rgba(0,140,255,.45)}
 .role{color:#4db2ff;font-size:19px;margin-bottom:10px}
 .loc{color:#9db8d9}
@@ -26,16 +26,18 @@ h2{font-size:22px;color:#7cc4ff;border-bottom:2px solid rgba(80,170,255,.5);disp
 .chip{padding:8px 18px;border-radius:999px;background:rgba(80,170,255,.10);border:1px solid rgba(140,200,255,.35);color:#dff1ff;font-size:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 a{color:#4db2ff;text-decoration:none}
 a:hover{text-decoration:underline}
+.foto{display:block;max-width:420px;width:100%;margin:0 auto;border-radius:18px;border:1px solid rgba(140,200,255,.4);box-shadow:0 12px 34px rgba(0,60,140,.45)}
+.caption{text-align:center;color:#9db8d9;margin-top:12px;font-size:15px}
 footer{text-align:center;color:#7d97b8;padding:34px 0;font-size:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div class="avatar">AS</div>
+<img class="avatar" src="profil.jpg" alt="Foto profil Muhammad Nur Afis Siswanto">
 <h1>Muhammad Nur Afis Siswanto</h1>
 <div class="role">Content Creator &amp; Web Enthusiast</div>
-<div class="loc">📍 Tegal, Jawa Tengah, Indonesia</div>
+<div class="loc">Tegal, Jawa Tengah, Indonesia</div>
 <div class="socials">
 <a class="bubble" href="https://github.com/pyz24">GitHub</a>
 <a class="bubble" href="https://www.instagram.com/noorpyz">Instagram</a>
@@ -66,10 +68,15 @@ footer{text-align:center;color:#7d97b8;padding:34px 0;font-size:14px}
 </div>
 </section>
 <section>
+<h2>Galeri</h2>
+<a href="https://www.instagram.com/p/DfmiVdWkrix/"><img class="foto" src="vespa.jpg" alt="Afis berpose di atas Vespa biru muda di depan warung SORE IN"></a>
+<p class="caption">Postingan terbaru di Instagram — Vespa biru muda di SORE IN. Klik foto untuk melihat postingannya.</p>
+</section>
+<section>
 <h2>Kontak</h2>
 <p>GitHub: <a href="https://github.com/pyz24">github.com/pyz24</a><br>Instagram: <a href="https://www.instagram.com/noorpyz">@noorpyz</a><br>Email: <a href="mailto:afiszee@gmail.com">afiszee@gmail.com</a></p>
 </section>
-<footer>© 2026 Muhammad Nur Afis Siswanto — Dibangun dengan GitHub Pages</footer>
+<footer>© 2026 Muhammad Nur Afis Siswanto — Dibangun dengan love</footer>
 </div>
 </body>
 </html>
