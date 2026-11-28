@@ -5,106 +5,125 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muhammad Nur Afis Siswanto · Kreator Konten & Web</title>
 <meta name="description" content="Portofolio Muhammad Nur Afis Siswanto — kreator konten dan pegiat web dari Tegal.">
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:linear-gradient(160deg,#020610,#04122b 55%,#00040a);color:#e8f1ff;font-family:system-ui,'Segoe UI',sans-serif;line-height:1.55}
-.wrap{max-width:880px;margin:0 auto;padding:0 22px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-.logo{font-weight:800;letter-spacing:.5px}
-nav a{color:#9db8d9;text-decoration:none;margin-left:18px;font-size:15px}
-nav a:hover{color:#fff}
-.hero{padding:56px 0 30px}
-.tags{color:#4db2ff;font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
-h1{font-size:clamp(38px,7.5vw,64px);line-height:1.08;font-weight:800}
-h1 .dim{color:#5f7ea6}
-.sub{margin-top:20px;color:#b9cee8;font-size:18px;max-width:560px}
-.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid rgba(140,200,255,.5);box-shadow:0 0 34px rgba(30,144,255,.5);margin-bottom:22px}
-.socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.bubble{padding:11px 26px;border-radius:999px;background:rgba(80,170,255,.12);border:1px solid rgba(140,200,255,.45);color:#dff1ff;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,60,140,.35);font-weight:600;text-decoration:none;transition:.25s}
+body{background:linear-gradient(160deg,#020610,#04122b 55%,#00040a)}
+.bubble{display:inline-block;padding:.7rem 1.7rem;border-radius:999px;background:rgba(80,170,255,.12);border:1px solid rgba(140,200,255,.45);color:#dff1ff;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,60,140,.35);font-weight:600;transition:.25s}
 .bubble:hover{background:rgba(80,170,255,.3);transform:translateY(-2px)}
-section{padding:44px 0;border-top:1px solid rgba(110,180,255,.18)}
-.kicker{color:#4db2ff;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-h2{font-size:30px;margin:6px 0 14px}
-.lead{color:#b9cee8;max-width:620px}
-.work{margin-top:10px}
-.work a{display:flex;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid rgba(110,180,255,.15);text-decoration:none;color:#e8f1ff;transition:.2s}
-.work a:hover{padding-left:12px;color:#7cc4ff}
-.work .no{color:#4db2ff;font-size:14px;font-weight:700}
-.work .t{font-size:21px;font-weight:700}
-.work .d{margin-left:auto;color:#8fa9c9;font-size:14px;text-align:right}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:8px}
-.card{background:rgba(10,30,60,.5);border:1px solid rgba(110,180,255,.25);border-radius:16px;padding:20px}
-.card .no{color:#4db2ff;font-weight:700;font-size:14px}
-.card h3{margin:6px 0 6px;font-size:19px}
-.card p{color:#b9cee8;font-size:15px}
-.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.chip{padding:8px 18px;border-radius:999px;background:rgba(80,170,255,.1);border:1px solid rgba(140,200,255,.35);font-size:14px}
-.foto{display:block;max-width:420px;width:100%;margin:6px auto 0;border-radius:18px;border:1px solid rgba(140,200,255,.4);box-shadow:0 12px 34px rgba(0,60,140,.45)}
-.caption{text-align:center;color:#9db8d9;margin-top:12px;font-size:15px}
-.kontak a{color:#4db2ff}
-footer{text-align:center;color:#7d97b8;padding:36px 0 44px;font-size:14px;border-top:1px solid rgba(110,180,255,.18)}
-@media(max-width:560px){.work .d{display:none}}
+.chip{padding:.45rem 1.1rem;border-radius:999px;background:rgba(80,170,255,.1);border:1px solid rgba(140,200,255,.35);font-size:.9rem}
+.hl{color:#7cc4ff;font-weight:600}
+.workrow{transition:.2s}
+.workrow:hover{padding-left:.8rem;color:#7cc4ff}
 </style>
 </head>
-<body>
-<div class="wrap">
-<nav>
-<div class="logo">AFIS.</div>
-<div><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#kontak">Kontak</a></div>
+<body class="text-slate-100 antialiased" style="font-family:system-ui,'Segoe UI',sans-serif">
+<div class="max-w-4xl mx-auto px-6">
+
+<nav class="flex items-center justify-between py-6">
+<div class="font-extrabold tracking-wide text-lg">AFIS<span class="text-sky-400">.</span></div>
+<div class="space-x-5 text-[15px] text-slate-400">
+<a class="hover:text-white" href="#work">Work</a>
+<a class="hover:text-white" href="#services">Services</a>
+<a class="hover:text-white" href="#about">About</a>
+<a class="hover:text-white" href="#kontak">Kontak</a>
+</div>
 </nav>
-<header class="hero">
-<img class="avatar" src="profil.jpg" alt="Foto profil Muhammad Nur Afis Siswanto">
-<div class="tags">Riset YouTube · Video · Web &amp; AI</div>
-<h1>Saya bikin konten &amp; web <span class="dim">dengan rasa manusia,</span> secepat AI.</h1>
-<p class="sub">Muhammad Nur Afis Siswanto — kreator konten dan pegiat web dari Tegal, Jawa Tengah.</p>
-<div class="socials">
+
+<header class="pt-10 pb-14">
+<img src="profil.jpg" alt="Foto profil Muhammad Nur Afis Siswanto" class="w-24 h-24 rounded-full object-cover border-2 border-sky-300/50 shadow-[0_0_34px_rgba(30,144,255,.5)] mb-6">
+<p class="text-sky-400 tracking-[.25em] text-sm uppercase mb-5">Riset YouTube · Video · Web &amp; AI</p>
+<h1 class="text-5xl md:text-6xl font-extrabold leading-[1.08]">Saya bikin konten, video &amp; web <span class="text-slate-500">dengan rasa manusia,</span> secepat AI.</h1>
+<p class="mt-6 text-lg text-slate-300 max-w-xl">Muhammad Nur Afis Siswanto — kreator konten dan pegiat web dari Tegal, Jawa Tengah.</p>
+<div class="flex flex-wrap gap-3 mt-8">
 <a class="bubble" href="#work">Lihat Karya</a>
 <a class="bubble" href="https://www.instagram.com/noorpyz">Instagram</a>
 <a class="bubble" href="https://github.com/pyz24">GitHub</a>
 </div>
+<p class="mt-10 text-slate-400">Dirancang dengan mata. <span class="text-slate-200 font-semibold">Diskalakan dengan AI.</span></p>
 </header>
-<section id="work">
-<div class="kicker">01 · Selected Work</div>
-<h2>Karya Pilihan</h2>
-<p class="lead">Proyek-proyek yang saya bangun dan jalankan.</p>
-<div class="work">
-<a href="https://github.com/pyz24"><span class="no">01</span><span class="t">AI Studio</span><span class="d">Web app · Gambar AI, script, riset</span></a>
-<a href="https://pyz24.github.io"><span class="no">02</span><span class="t">whenya.is-a.dev</span><span class="d">Situs pribadi · GitHub Pages</span></a>
-<a href="https://www.instagram.com/noorpyz"><span class="no">03</span><span class="t">Riset Konten YouTube</span><span class="d">Niche · Analisis channel · Ide video</span></a>
+
+<section id="work" class="py-12 border-t border-sky-200/10">
+<p class="text-sky-400 text-sm tracking-[.25em] uppercase">01 · Selected Work</p>
+<h2 class="text-3xl font-bold mt-2 mb-3">Karya Pilihan</h2>
+<p class="text-slate-300 max-w-xl mb-4">Proyek-proyek pilihan yang saya bangun dan jalankan sendiri.</p>
+
+<div class="divide-y divide-sky-200/10">
+<a href="https://github.com/pyz24" class="workrow flex items-baseline gap-4 py-4"><span class="text-sky-400 font-bold text-sm">01</span><span class="text-xl font-bold">AI Studio</span><span class="ml-auto text-slate-400 text-sm hidden sm:block">Web app</span></a>
+<a href="https://pyz24.github.io" class="workrow flex items-baseline gap-4 py-4"><span class="text-sky-400 font-bold text-sm">02</span><span class="text-xl font-bold">whenya.is-a.dev</span><span class="ml-auto text-slate-400 text-sm hidden sm:block">Situs pribadi</span></a>
+<a href="https://www.instagram.com/noorpyz" class="workrow flex items-baseline gap-4 py-4"><span class="text-sky-400 font-bold text-sm">03</span><span class="text-xl font-bold">Riset Konten YouTube</span><span class="ml-auto text-slate-400 text-sm hidden sm:block">Riset &amp; strategi</span></a>
+</div>
+
+<div class="grid md:grid-cols-3 gap-4 mt-8">
+<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-5">
+<p class="text-sky-400 text-sm font-bold">01 / 03</p>
+<h3 class="font-bold text-lg mt-1">AI Studio</h3>
+<p class="text-slate-400 text-sm mt-2">Type<br><span class="text-slate-200">Web app serbaguna</span></p>
+<p class="text-slate-400 text-sm mt-2">Services<br><span class="text-slate-200">Gambar AI, Script, Riset YouTube, Perencana video</span></p>
+<p class="text-slate-300 text-sm mt-3">Studio web untuk membuat gambar AI, menulis script, riset YouTube, dan merencanakan video dari satu tempat.</p>
+</div>
+<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-5">
+<p class="text-sky-400 text-sm font-bold">02 / 03</p>
+<h3 class="font-bold text-lg mt-1">whenya.is-a.dev</h3>
+<p class="text-slate-400 text-sm mt-2">Type<br><span class="text-slate-200">Situs pribadi</span></p>
+<p class="text-slate-400 text-sm mt-2">Services<br><span class="text-slate-200">GitHub Pages, Domain komunitas is-a.dev</span></p>
+<p class="text-slate-300 text-sm mt-3">Situs portofolio ini — dibangun ringan dengan GitHub Pages dan domain gratis dari komunitas is-a.dev.</p>
+</div>
+<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-5">
+<p class="text-sky-400 text-sm font-bold">03 / 03</p>
+<h3 class="font-bold text-lg mt-1">Riset Konten YouTube</h3>
+<p class="text-slate-400 text-sm mt-2">Type<br><span class="text-slate-200">Riset &amp; strategi konten</span></p>
+<p class="text-slate-400 text-sm mt-2">Services<br><span class="text-slate-200">Riset niche, Analisis channel, Ide video</span></p>
+<p class="text-slate-300 text-sm mt-3">Riset niche, analisis channel, dan perumusan ide video berbasis data untuk pengembangan channel.</p>
+</div>
 </div>
 </section>
-<section id="services">
-<div class="kicker">02 · Services</div>
-<h2>What I Do</h2>
-<div class="svc">
-<div class="card"><div class="no">01</div><h3>Riset YouTube</h3><p>Riset niche, analisis channel, dan ide video berbasis data.</p></div>
-<div class="card"><div class="no">02</div><h3>Script &amp; Video</h3><p>Penulisan script, storyboard, dan perencanaan produksi video.</p></div>
-<div class="card"><div class="no">03</div><h3>Konten AI</h3><p>Gambar dan konten AI yang diarahkan dan diselesaikan dengan tangan.</p></div>
-<div class="card"><div class="no">04</div><h3>Web</h3><p>Situs portofolio dan landing page ringan yang cepat dibuka.</p></div>
+
+<section id="services" class="py-12 border-t border-sky-200/10">
+<p class="text-sky-400 text-sm tracking-[.25em] uppercase">02 · Services</p>
+<h2 class="text-3xl font-bold mt-2 mb-3">What I Do</h2>
+<p class="text-slate-300 max-w-xl mb-6">Saya meriset, menulis, dan membangun: semua yang dibutuhkan sebuah channel dan brand untuk bergerak secepat dunia sekarang.</p>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-6"><p class="text-sky-400 font-bold text-sm">01</p><h3 class="font-bold text-xl mt-1">Riset YouTube</h3><p class="text-slate-300 mt-2">Riset niche dan analisis channel berbasis data, bukan tebakan.</p><p class="text-slate-500 text-sm mt-3">Riset niche, Analisis kompetitor, Ide video</p></div>
+<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-6"><p class="text-sky-400 font-bold text-sm">02</p><h3 class="font-bold text-xl mt-1">Script &amp; Video</h3><p class="text-slate-300 mt-2">Script, storyboard, dan rencana produksi yang siap eksekusi.</p><p class="text-slate-500 text-sm mt-3">Script, Storyboard, Perencanaan video</p></div>
+<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-6"><p class="text-sky-400 font-bold text-sm">03</p><h3 class="font-bold text-xl mt-1">Konten AI</h3><p class="text-slate-300 mt-2">Visual dan konten AI yang diarahkan, lalu diselesaikan dengan tangan.</p><p class="text-slate-500 text-sm mt-3">Gambar AI, Tools AI, Kurasi</p></div>
+<div class="rounded-2xl border border-sky-200/20 bg-sky-950/40 p-6"><p class="text-sky-400 font-bold text-sm">04</p><h3 class="font-bold text-xl mt-1">Web</h3><p class="text-slate-300 mt-2">Situs portofolio dan landing page yang cepat dibuka di mana saja.</p><p class="text-slate-500 text-sm mt-3">HTML, CSS, GitHub Pages</p></div>
 </div>
-<div class="kicker" style="margin-top:26px">Stack · Daily Drivers</div>
-<div class="stack">
-<span class="chip">AI Tools</span><span class="chip">GitHub</span><span class="chip">HTML &amp; CSS</span><span class="chip">YouTube Studio</span><span class="chip">Editing Video</span>
+<p class="text-sky-400 text-sm tracking-[.25em] uppercase mt-10 mb-3">Stack · Daily Drivers</p>
+<div class="flex flex-wrap gap-2.5">
+<span class="chip">AI Tools</span><span class="chip">GitHub</span><span class="chip">HTML &amp; CSS</span><span class="chip">Tailwind CSS</span><span class="chip">YouTube Studio</span><span class="chip">Editing Video</span>
 </div>
 </section>
-<section id="galeri">
-<div class="kicker">03 · Galeri</div>
-<h2>Di Balik Layar</h2>
-<a href="https://www.instagram.com/p/DfmiVdWkrix/"><img class="foto" src="vespa.jpg" alt="Afis di atas Vespa biru muda di depan warung SORE IN" loading="lazy"></a>
-<p class="caption">Postingan terbaru di Instagram — Vespa biru muda di SORE IN. Klik foto untuk melihat postingannya.</p>
+
+<section id="about" class="py-12 border-t border-sky-200/10">
+<p class="text-sky-400 text-sm tracking-[.25em] uppercase">03 · About</p>
+<h2 class="text-3xl font-bold mt-2 mb-6">Tentang Saya</h2>
+<img src="vespa.jpg" alt="Afis di atas Vespa biru muda di depan warung SORE IN" loading="lazy" class="w-full max-w-md rounded-2xl border border-sky-200/30 shadow-[0_12px_34px_rgba(0,60,140,.45)] mb-3">
+<p class="text-slate-400 text-sm mb-8">Tegal, Indonesia — di atas Vespa biru, depan SORE IN. <a class="text-sky-400" href="https://www.instagram.com/p/DfmiVdWkrix/">Lihat postingannya</a></p>
+<p class="text-2xl font-semibold leading-snug max-w-2xl">Halo, saya Afis. Kreator dari Tegal yang memperlakukan AI sebagai partner kreatif, bukan jalan pintas.</p>
+<p class="text-slate-300 mt-5 max-w-2xl">Dunia bergerak cepat: AI bisa membuat hampir apa saja dalam hitungan detik. Tapi yang langka justru <span class="hl">bagian manusianya</span> — rasa, cerita, dan kepercayaan. Itu yang saya bawa ke setiap karya: <span class="hl">riset yang serius</span>, <span class="hl">eksekusi yang cepat</span>, dan hasil yang tetap terasa personal.</p>
+<div class="grid md:grid-cols-2 gap-8 mt-10">
+<div>
+<h3 class="font-bold text-lg mb-3">Fokus</h3>
+<ul class="text-slate-300 space-y-1.5"><li>Riset niche YouTube</li><li>Produksi konten video</li><li>Workflow AI</li><li>Proyek web pribadi</li></ul>
+</div>
+<div>
+<h3 class="font-bold text-lg mb-3">Tools</h3>
+<ul class="text-slate-300 space-y-1.5"><li>AI Tools</li><li>GitHub &amp; GitHub Pages</li><li>HTML, CSS, Tailwind</li><li>YouTube Studio</li></ul>
+</div>
+</div>
 </section>
-<section id="about">
-<div class="kicker">04 · About</div>
-<h2>Tentang Saya</h2>
-<p class="lead">Saya kreator konten dan pegiat web dari Tegal. Fokus saya di riset konten YouTube, produksi video, dan membangun proyek web dengan bantuan tools AI. Saya suka mempelajari hal baru dan mengubah ide jadi karya yang bisa diakses siapa saja.</p>
+
+<section id="kontak" class="py-12 border-t border-sky-200/10">
+<p class="text-sky-400 text-sm tracking-[.25em] uppercase">04 · Kontak</p>
+<h2 class="text-3xl font-bold mt-2 mb-4">Ngobrol Yuk</h2>
+<p class="text-slate-300">GitHub: <a class="text-sky-400" href="https://github.com/pyz24">github.com/pyz24</a><br>Instagram: <a class="text-sky-400" href="https://www.instagram.com/noorpyz">@noorpyz</a><br>Email: <a class="text-sky-400" href="mailto:afiszee@gmail.com">afiszee@gmail.com</a></p>
+<div class="flex flex-wrap gap-3 mt-7">
+<a class="bubble" href="mailto:afiszee@gmail.com">Kirim Email</a>
+<a class="bubble" href="https://www.instagram.com/noorpyz">DM Instagram</a>
+</div>
 </section>
-<section id="kontak" class="kontak">
-<div class="kicker">05 · Kontak</div>
-<h2>Ngobrol Yuk</h2>
-<p class="lead">GitHub: <a href="https://github.com/pyz24">github.com/pyz24</a><br>Instagram: <a href="https://www.instagram.com/noorpyz">@noorpyz</a><br>Email: <a href="mailto:afiszee@gmail.com">afiszee@gmail.com</a></p>
-</section>
-<footer>© 2026 Muhammad Nur Afis Siswanto — Dibangun dengan love</footer>
+
+<footer class="text-center text-slate-500 text-sm py-10 border-t border-sky-200/10">© 2026 Muhammad Nur Afis Siswanto — Dibangun dengan love</footer>
 </div>
 </body>
 </html>
