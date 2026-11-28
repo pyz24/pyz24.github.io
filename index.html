@@ -1,20 +1,70 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>whenya</title>
-  <style>
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f6f6f6; color: #222; }
-    main { text-align: center; padding: 2rem; }
-    h1 { font-size: 3rem; margin: 0 0 1rem; }
-    p { font-size: 1.125rem; color: #555; margin: 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Nur Afis Siswanto — Portofolio</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--acc:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px}
+header{text-align:center;padding:64px 16px 40px}
+.avatar{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#58a6ff,#bc8cff);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:700;color:#fff;margin:0 auto 20px}
+h1{font-size:32px;margin-bottom:6px}
+.role{color:var(--acc);font-size:18px;margin-bottom:12px}
+.loc{color:var(--mut)}
+section{margin:36px 0}
+h2{font-size:22px;border-bottom:2px solid var(--acc);display:inline-block;padding-bottom:4px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin-bottom:8px;color:var(--acc)}
+.card p{color:var(--mut);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:10px 22px;border-radius:8px;margin-top:14px;font-weight:600}
+footer{text-align:center;color:var(--mut);padding:32px 0;font-size:14px}
+</style>
 </head>
 <body>
-  <main>
-    <h1>whenya</h1>
-    <p>Personal site of Afis — projects and notes.</p>
-  </main>
+<div class="wrap">
+<header>
+<div class="avatar">AS</div>
+<h1>Muhammad Nur Afis Siswanto</h1>
+<div class="role">Content Creator &amp; Web Enthusiast</div>
+<div class="loc">📍 Tegal, Jawa Tengah, Indonesia</div>
+<a class="btn" href="https://github.com/pyz24">GitHub Saya</a>
+</header>
+<section>
+<h2>Tentang Saya</h2>
+<p>Saya kreator konten dan pegiat web dari Tegal. Fokus saya di riset konten YouTube, produksi video, dan membangun proyek web dengan bantuan tools AI. Saya suka mempelajari hal baru dan mengubah ide jadi karya yang bisa diakses siapa saja.</p>
+</section>
+<section>
+<h2>Keahlian</h2>
+<div class="chips">
+<span class="chip">Riset Niche YouTube</span>
+<span class="chip">Script &amp; Storyboard Video</span>
+<span class="chip">Produksi Konten</span>
+<span class="chip">Tools AI</span>
+<span class="chip">HTML &amp; CSS</span>
+<span class="chip">GitHub Pages</span>
+</div>
+</section>
+<section>
+<h2>Proyek</h2>
+<div class="grid">
+<div class="card"><h3>AI Studio</h3><p>Studio web serbaguna untuk membuat gambar AI, menulis script, riset YouTube, dan merencanakan video dari satu tempat.</p></div>
+<div class="card"><h3>whenya.is-a.dev</h3><p>Situs pribadi ini — dibangun dengan GitHub Pages dan domain gratis dari komunitas is-a.dev.</p></div>
+<div class="card"><h3>Riset Konten YouTube</h3><p>Riset niche, analisis channel, dan perumusan ide video berbasis data untuk pengembangan channel.</p></div>
+</div>
+</section>
+<section>
+<h2>Kontak</h2>
+<p>GitHub: <a href="https://github.com/pyz24">github.com/pyz24</a><br>Email: <a href="mailto:afiszee@gmail.com">afiszee@gmail.com</a></p>
+</section>
+<footer>© 2026 Muhammad Nur Afis Siswanto — Dibangun dengan GitHub Pages</footer>
+</div>
 </body>
 </html>
