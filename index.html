@@ -3,78 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Nur Afis Siswanto — Portofolio</title>
+<title>Muhammad Nur Afis Siswanto · Kreator Konten & Web</title>
+<meta name="description" content="Portofolio Muhammad Nur Afis Siswanto — kreator konten dan pegiat web dari Tegal.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:radial-gradient(1200px 600px at 80% -10%,#123a6b 0%,transparent 60%),radial-gradient(1000px 500px at 10% 110%,#0b2a52 0%,transparent 55%),linear-gradient(160deg,#020610 0%,#04122b 55%,#00040a 100%);color:#e8f1ff;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;min-height:100vh}
-.wrap{max-width:880px;margin:0 auto;padding:24px}
-header{text-align:center;padding:72px 16px 44px}
-.avatar{width:118px;height:118px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 22px;box-shadow:0 0 44px rgba(30,144,255,.55);border:2px solid rgba(255,255,255,.35)}
-h1{font-size:34px;margin-bottom:6px;text-shadow:0 2px 18px rgba(0,140,255,.45)}
-.role{color:#4db2ff;font-size:19px;margin-bottom:10px}
-.loc{color:#9db8d9}
-.socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.bubble{display:inline-block;padding:11px 26px;border-radius:999px;background:rgba(80,170,255,.12);border:1px solid rgba(140,200,255,.45);color:#dff1ff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,60,140,.35);font-weight:600;text-decoration:none;transition:.25s}
-.bubble:hover{background:rgba(80,170,255,.28);transform:translateY(-2px);text-decoration:none}
-section{margin:38px 0}
-h2{font-size:22px;color:#7cc4ff;border-bottom:2px solid rgba(80,170,255,.5);display:inline-block;padding-bottom:4px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:rgba(10,30,60,.55);border:1px solid rgba(110,180,255,.28);border-radius:16px;padding:20px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.card h3{margin-bottom:8px;color:#7cc4ff}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(160deg,#020610,#04122b 55%,#00040a);color:#e8f1ff;font-family:system-ui,'Segoe UI',sans-serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:800;letter-spacing:.5px}
+nav a{color:#9db8d9;text-decoration:none;margin-left:18px;font-size:15px}
+nav a:hover{color:#fff}
+.hero{padding:56px 0 30px}
+.tags{color:#4db2ff;font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(38px,7.5vw,64px);line-height:1.08;font-weight:800}
+h1 .dim{color:#5f7ea6}
+.sub{margin-top:20px;color:#b9cee8;font-size:18px;max-width:560px}
+.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid rgba(140,200,255,.5);box-shadow:0 0 34px rgba(30,144,255,.5);margin-bottom:22px}
+.socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.bubble{padding:11px 26px;border-radius:999px;background:rgba(80,170,255,.12);border:1px solid rgba(140,200,255,.45);color:#dff1ff;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,60,140,.35);font-weight:600;text-decoration:none;transition:.25s}
+.bubble:hover{background:rgba(80,170,255,.3);transform:translateY(-2px)}
+section{padding:44px 0;border-top:1px solid rgba(110,180,255,.18)}
+.kicker{color:#4db2ff;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:30px;margin:6px 0 14px}
+.lead{color:#b9cee8;max-width:620px}
+.work{margin-top:10px}
+.work a{display:flex;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid rgba(110,180,255,.15);text-decoration:none;color:#e8f1ff;transition:.2s}
+.work a:hover{padding-left:12px;color:#7cc4ff}
+.work .no{color:#4db2ff;font-size:14px;font-weight:700}
+.work .t{font-size:21px;font-weight:700}
+.work .d{margin-left:auto;color:#8fa9c9;font-size:14px;text-align:right}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:8px}
+.card{background:rgba(10,30,60,.5);border:1px solid rgba(110,180,255,.25);border-radius:16px;padding:20px}
+.card .no{color:#4db2ff;font-weight:700;font-size:14px}
+.card h3{margin:6px 0 6px;font-size:19px}
 .card p{color:#b9cee8;font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{padding:8px 18px;border-radius:999px;background:rgba(80,170,255,.10);border:1px solid rgba(140,200,255,.35);color:#dff1ff;font-size:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-a{color:#4db2ff;text-decoration:none}
-a:hover{text-decoration:underline}
-.foto{display:block;max-width:420px;width:100%;margin:0 auto;border-radius:18px;border:1px solid rgba(140,200,255,.4);box-shadow:0 12px 34px rgba(0,60,140,.45)}
+.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{padding:8px 18px;border-radius:999px;background:rgba(80,170,255,.1);border:1px solid rgba(140,200,255,.35);font-size:14px}
+.foto{display:block;max-width:420px;width:100%;margin:6px auto 0;border-radius:18px;border:1px solid rgba(140,200,255,.4);box-shadow:0 12px 34px rgba(0,60,140,.45)}
 .caption{text-align:center;color:#9db8d9;margin-top:12px;font-size:15px}
-footer{text-align:center;color:#7d97b8;padding:34px 0;font-size:14px}
+.kontak a{color:#4db2ff}
+footer{text-align:center;color:#7d97b8;padding:36px 0 44px;font-size:14px;border-top:1px solid rgba(110,180,255,.18)}
+@media(max-width:560px){.work .d{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
+<nav>
+<div class="logo">AFIS.</div>
+<div><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#kontak">Kontak</a></div>
+</nav>
+<header class="hero">
 <img class="avatar" src="profil.jpg" alt="Foto profil Muhammad Nur Afis Siswanto">
-<h1>Muhammad Nur Afis Siswanto</h1>
-<div class="role">Content Creator &amp; Web Enthusiast</div>
-<div class="loc">Tegal, Jawa Tengah, Indonesia</div>
+<div class="tags">Riset YouTube · Video · Web &amp; AI</div>
+<h1>Saya bikin konten &amp; web <span class="dim">dengan rasa manusia,</span> secepat AI.</h1>
+<p class="sub">Muhammad Nur Afis Siswanto — kreator konten dan pegiat web dari Tegal, Jawa Tengah.</p>
 <div class="socials">
-<a class="bubble" href="https://github.com/pyz24">GitHub</a>
+<a class="bubble" href="#work">Lihat Karya</a>
 <a class="bubble" href="https://www.instagram.com/noorpyz">Instagram</a>
-<a class="bubble" href="mailto:afiszee@gmail.com">Email</a>
+<a class="bubble" href="https://github.com/pyz24">GitHub</a>
 </div>
 </header>
-<section>
-<h2>Tentang Saya</h2>
-<p>Saya kreator konten dan pegiat web dari Tegal. Fokus saya di riset konten YouTube, produksi video, dan membangun proyek web dengan bantuan tools AI. Saya suka mempelajari hal baru dan mengubah ide jadi karya yang bisa diakses siapa saja.</p>
-</section>
-<section>
-<h2>Keahlian</h2>
-<div class="chips">
-<span class="chip">Riset Niche YouTube</span>
-<span class="chip">Script &amp; Storyboard Video</span>
-<span class="chip">Produksi Konten</span>
-<span class="chip">Tools AI</span>
-<span class="chip">HTML &amp; CSS</span>
-<span class="chip">GitHub Pages</span>
+<section id="work">
+<div class="kicker">01 · Selected Work</div>
+<h2>Karya Pilihan</h2>
+<p class="lead">Proyek-proyek yang saya bangun dan jalankan.</p>
+<div class="work">
+<a href="https://github.com/pyz24"><span class="no">01</span><span class="t">AI Studio</span><span class="d">Web app · Gambar AI, script, riset</span></a>
+<a href="https://pyz24.github.io"><span class="no">02</span><span class="t">whenya.is-a.dev</span><span class="d">Situs pribadi · GitHub Pages</span></a>
+<a href="https://www.instagram.com/noorpyz"><span class="no">03</span><span class="t">Riset Konten YouTube</span><span class="d">Niche · Analisis channel · Ide video</span></a>
 </div>
 </section>
-<section>
-<h2>Proyek</h2>
-<div class="grid">
-<div class="card"><h3>AI Studio</h3><p>Studio web serbaguna untuk membuat gambar AI, menulis script, riset YouTube, dan merencanakan video dari satu tempat.</p></div>
-<div class="card"><h3>whenya.is-a.dev</h3><p>Situs pribadi ini — dibangun dengan GitHub Pages dan domain gratis dari komunitas is-a.dev.</p></div>
-<div class="card"><h3>Riset Konten YouTube</h3><p>Riset niche, analisis channel, dan perumusan ide video berbasis data untuk pengembangan channel.</p></div>
+<section id="services">
+<div class="kicker">02 · Services</div>
+<h2>What I Do</h2>
+<div class="svc">
+<div class="card"><div class="no">01</div><h3>Riset YouTube</h3><p>Riset niche, analisis channel, dan ide video berbasis data.</p></div>
+<div class="card"><div class="no">02</div><h3>Script &amp; Video</h3><p>Penulisan script, storyboard, dan perencanaan produksi video.</p></div>
+<div class="card"><div class="no">03</div><h3>Konten AI</h3><p>Gambar dan konten AI yang diarahkan dan diselesaikan dengan tangan.</p></div>
+<div class="card"><div class="no">04</div><h3>Web</h3><p>Situs portofolio dan landing page ringan yang cepat dibuka.</p></div>
+</div>
+<div class="kicker" style="margin-top:26px">Stack · Daily Drivers</div>
+<div class="stack">
+<span class="chip">AI Tools</span><span class="chip">GitHub</span><span class="chip">HTML &amp; CSS</span><span class="chip">YouTube Studio</span><span class="chip">Editing Video</span>
 </div>
 </section>
-<section>
-<h2>Galeri</h2>
-<a href="https://www.instagram.com/p/DfmiVdWkrix/"><img class="foto" src="vespa.jpg" alt="Afis berpose di atas Vespa biru muda di depan warung SORE IN"></a>
+<section id="galeri">
+<div class="kicker">03 · Galeri</div>
+<h2>Di Balik Layar</h2>
+<a href="https://www.instagram.com/p/DfmiVdWkrix/"><img class="foto" src="vespa.jpg" alt="Afis di atas Vespa biru muda di depan warung SORE IN" loading="lazy"></a>
 <p class="caption">Postingan terbaru di Instagram — Vespa biru muda di SORE IN. Klik foto untuk melihat postingannya.</p>
 </section>
-<section>
-<h2>Kontak</h2>
-<p>GitHub: <a href="https://github.com/pyz24">github.com/pyz24</a><br>Instagram: <a href="https://www.instagram.com/noorpyz">@noorpyz</a><br>Email: <a href="mailto:afiszee@gmail.com">afiszee@gmail.com</a></p>
+<section id="about">
+<div class="kicker">04 · About</div>
+<h2>Tentang Saya</h2>
+<p class="lead">Saya kreator konten dan pegiat web dari Tegal. Fokus saya di riset konten YouTube, produksi video, dan membangun proyek web dengan bantuan tools AI. Saya suka mempelajari hal baru dan mengubah ide jadi karya yang bisa diakses siapa saja.</p>
+</section>
+<section id="kontak" class="kontak">
+<div class="kicker">05 · Kontak</div>
+<h2>Ngobrol Yuk</h2>
+<p class="lead">GitHub: <a href="https://github.com/pyz24">github.com/pyz24</a><br>Instagram: <a href="https://www.instagram.com/noorpyz">@noorpyz</a><br>Email: <a href="mailto:afiszee@gmail.com">afiszee@gmail.com</a></p>
 </section>
 <footer>© 2026 Muhammad Nur Afis Siswanto — Dibangun dengan love</footer>
 </div>
