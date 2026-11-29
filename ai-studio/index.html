@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI STUDIO — by Noorpyz</title>
+<style>
+:root{--bg:#0f0c1a;--ink:#f2f0ea;--lav:#b7a6ff;--line:rgba(242,240,234,.15);--panel:#161129;--panel2:#120e22}
+*{box-sizing:border-box;border-radius:0!important}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.5}
+.hidden{display:none!important}
+.wrap{max-width:1024px;margin:0 auto;padding:0 20px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.22em;font-size:11px;line-height:1.6}
+.mega{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;margin:0}
+h1.mega{font-size:clamp(56px,12vw,116px)}
+h2.mega{font-size:clamp(30px,6vw,48px)}
+.sq{display:inline-block;width:.16em;height:.16em;background:var(--lav);margin-left:.08em}
+header{padding:56px 0 24px;text-align:left}
+header .byline{color:var(--lav);margin-top:14px}
+header .intro{color:rgba(242,240,234,.72);max-width:640px;margin-top:16px}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:700;padding:13px 20px;border:1px solid var(--ink);cursor:pointer;text-decoration:none;display:inline-block;background:var(--ink);color:#0f0c1a}
+.btn:hover{background:var(--lav);border-color:var(--lav)}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid rgba(242,240,234,.35)}
+.btn-outline:hover{border-color:var(--ink);background:transparent;color:var(--lav)}
+.nav-tab.active,.style-chip.active,.aspect-card input:checked+span{background:var(--ink);color:#0f0c1a;border-color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);padding:28px 24px;margin:8px 0 40px}
+.panel p.sub{color:rgba(242,240,234,.68);margin:12px 0 0}
+label.lbl{display:block;margin:24px 0 8px;color:var(--lav)}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:13px 14px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--lav);outline-offset:0;border-color:var(--lav)}
+textarea{resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.style-chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700;padding:11px 14px;background:transparent;color:var(--ink);border:1px solid rgba(242,240,234,.35);cursor:pointer}
+.aspects{display:flex;flex-wrap:wrap;gap:10px}
+.aspect-card span{display:block;padding:11px 14px;border:1px solid rgba(242,240,234,.35);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.12em;font-size:11px;cursor:pointer}
+.aspect-card input{position:absolute;opacity:0;pointer-events:none}
+#loading{text-align:center;padding:44px 16px;border:1px solid var(--line);background:var(--bg);margin-top:24px}
+#loading p{color:var(--lav);font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:0}
+#renderError{margin-top:16px;color:#ffb4b4;border:1px solid rgba(255,180,180,.4);background:#2a0f1e;padding:12px 14px;font-size:14px}
+#result{margin-top:24px}
+#resultImg{width:100%;max-width:640px;display:block;margin:0 auto;border:1px solid var(--line);background:var(--bg)}
+#resultPrompt{text-align:center;color:rgba(242,240,234,.68);font-size:14px;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+#saveMsg,#copyMsg{text-align:center;color:var(--lav);font-size:13px}
+.lib-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+@media(min-width:700px){.lib-grid{grid-template-columns:repeat(3,1fr)}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.panel{padding:36px}}
+.lib-card{background:var(--bg);border:1px solid var(--line)}
+.lib-img{width:100%;height:160px;object-fit:cover;display:block;cursor:pointer}
+.lib-body{padding:14px}
+.lib-body p{margin:0;font-size:14px;font-weight:700}
+.lib-meta{color:rgba(242,240,234,.6);font-size:12px;margin-top:6px}
+.btn-danger{margin-top:12px;padding:8px 12px;background:transparent;color:#ffb4b4;border:1px solid rgba(255,180,180,.45);font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700;cursor:pointer}
+.plan-row{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+@media(min-width:700px){.plan-row{flex-direction:row}.plan-row input[type=text]{flex:1}}
+#planList{list-style:none;margin:24px 0 0;padding:0}
+.plan-item{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);padding:14px;margin-bottom:12px}
+.plan-item input[type=checkbox]{width:20px;height:20px;accent-color:var(--lav);flex:none}
+.plan-item span{flex:1;font-size:14px}
+.plan-item span.done{text-decoration:line-through;color:rgba(242,240,234,.45)}
+#viewer{position:fixed;inset:0;z-index:50;background:rgba(5,3,12,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+#viewer .box{max-width:768px;width:100%}
+#viewerImg{width:100%;max-height:78vh;object-fit:contain;display:block;border:1px solid var(--line);background:var(--bg)}
+#viewerCaption{text-align:center;color:rgba(242,240,234,.8);font-size:14px}
+footer{padding:0 20px 48px;text-align:center;color:rgba(242,240,234,.65);font-size:14px}
+footer .mono{color:rgba(242,240,234,.65)}
+footer svg{vertical-align:-2px}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1 class="mega">AI Studio<span class="sq" aria-hidden="true"></span></h1>
+<p class="mono byline">by Noorpyz</p>
+<p class="intro">Buat gambar, tulis script, dan rencanakan videomu — semuanya di browser.</p>
+<nav aria-label="Navigasi AI Studio">
+<button type="button" data-tab="gambar" class="nav-tab btn btn-outline active">Gambar</button>
+<button type="button" data-tab="library" class="nav-tab btn btn-outline">Library</button>
+<button type="button" data-tab="script" class="nav-tab btn btn-outline">Script</button>
+<button type="button" data-tab="planner" class="nav-tab btn btn-outline">Planner</button>
+</nav>
+</header>
+<main class="wrap">
+<!-- 1. GENERATE GAMBAR -->
+<section id="panel-gambar" class="panel">
+<h2 class="mega">Generate Gambar</h2>
+<p class="sub">Tulis prompt, pilih gaya dan ukuran, lalu klik Render.</p>
+<label for="prompt" class="mono lbl">Prompt</label>
+<textarea id="prompt" rows="3" placeholder="Contoh: vespa biru di pantai saat matahari terbenam"></textarea>
+<label class="mono lbl">Gaya</label>
+<div class="chips" id="styleChips">
+<button type="button" data-style="manga-warna" class="style-chip active">Manga Warna</button>
+<button type="button" data-style="manga-bw" class="style-chip">Manga B/W</button>
+<button type="button" data-style="anime" class="style-chip">Anime</button>
+<button type="button" data-style="realistis" class="style-chip">Realistis</button>
+<button type="button" data-style="3d" class="style-chip">3D</button>
+<button type="button" data-style="pixel" class="style-chip">Pixel</button>
+</div>
+<label class="mono lbl">Ukuran / Aspek</label>
+<div class="aspects">
+<label class="aspect-card"><input type="radio" name="aspect" value="square" data-w="1024" data-h="1024" checked><span>Persegi 1024x1024</span></label>
+<label class="aspect-card"><input type="radio" name="aspect" value="portrait" data-w="832" data-h="1216"><span>Portrait 768x1024</span></label>
+<label class="aspect-card"><input type="radio" name="aspect" value="landscape" data-w="1216" data-h="832"><span>Landscape 1024x768</span></label>
+</div>
+<div style="margin-top:24px"><button id="btnRender" type="button" class="btn">Render</button></div>
+<div id="loading" class="hidden"><p>Lagi ngerender...</p><p style="color:rgba(242,240,234,.6);font-size:13px;margin-top:6px">Tunggu sebentar, gambar sedang dibuat.</p></div>
+<p id="renderError" class="hidden">Gagal memuat gambar. Coba klik Render Lagi.</p>
+<div id="result" class="hidden">
+<img id="resultImg" src="" alt="Hasil render AI Studio">
+<p id="resultPrompt"></p>
+<div class="actions">
+<a id="btnDownload" href="#" target="_blank" rel="noopener" download class="btn">Download</a>
+<button id="btnRerender" type="button" class="btn btn-outline">Render Lagi</button>
+<button id="btnSave" type="button" class="btn">Simpan ke Library</button>
+</div>
+<p id="saveMsg" class="hidden">Tersimpan ke Library.</p>
+</div>
+</section>
+<!-- 2. LIBRARY -->
+<section id="panel-library" class="panel hidden">
+<h2 class="mega">Library</h2>
+<p class="sub">Hasil render yang kamu simpan. Klik gambar untuk melihat ukuran besar.</p>
+<p id="libraryEmpty" style="margin-top:24px;color:rgba(242,240,234,.55);font-size:14px">Belum ada gambar tersimpan. Render gambar lalu klik “Simpan ke Library”.</p>
+<div id="libraryGrid" class="lib-grid"></div>
+</section>
+<!-- 3. TULIS & SCRIPT -->
+<section id="panel-script" class="panel hidden">
+<h2 class="mega">Tulis &amp; Script</h2>
+<p class="sub">Buat kerangka script video berbahasa Indonesia dalam hitungan detik.</p>
+<div class="grid3" style="margin-top:8px">
+<div><label for="scriptTitle" class="mono lbl">Judul / Topik</label><input id="scriptTitle" type="text" placeholder="Contoh: Cara merawat Vespa klasik"></div>
+<div><label for="scriptDuration" class="mono lbl">Durasi</label><select id="scriptDuration"><option>30 detik</option><option selected>1 menit</option><option>3 menit</option><option>5 menit</option><option>10 menit</option></select></div>
+<div><label for="scriptStyle" class="mono lbl">Gaya</label><select id="scriptStyle"><option selected>Santai</option><option>Edukatif</option><option>Lucu</option><option>Serius</option><option>Storytelling</option></select></div>
+</div>
+<div style="margin-top:24px"><button id="btnScript" type="button" class="btn">Buat Script</button></div>
+<label for="scriptOutput" class="mono lbl">Hasil Script</label>
+<textarea id="scriptOutput" rows="14" readonly placeholder="Hasil script akan muncul di sini..."></textarea>
+<div style="margin-top:16px"><button id="btnCopyScript" type="button" class="btn btn-outline">Salin</button> <span id="copyMsg" class="hidden">Script disalin.</span></div>
+</section>
+<!-- 4. PERENCANA VIDEO -->
+<section id="panel-planner" class="panel hidden">
+<h2 class="mega">Perencana Video</h2>
+<p class="sub">Rencanakan video berikutnya dan centang kalau sudah selesai.</p>
+<div class="plan-row">
+<input id="planTitle" type="text" placeholder="Judul video">
+<input id="planDate" type="date">
+<button id="btnAddPlan" type="button" class="btn">Tambah</button>
+</div>
+<ul id="planList"></ul>
+<p id="planEmpty" style="color:rgba(242,240,234,.55);font-size:14px">Belum ada rencana video.</p>
+</section>
+</main>
+<div id="viewer" class="hidden" role="dialog" aria-modal="true">
+<div class="box"><img id="viewerImg" src="" alt="Pratinjau gambar Library"><p id="viewerCaption"></p><div style="text-align:center;margin-top:16px"><button id="btnCloseViewer" type="button" class="btn btn-outline">Tutup</button></div></div>
+</div>
+<footer><span class="mono">Dibangun dengan</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="#b7a6ff" aria-label="hati"><path d="M12 21s-7.5-4.9-9.8-9.2C.6 8.6 2.6 5 6 5c2 0 3.4 1.1 4.2 2.3l1.8 2.4 1.8-2.4C14.6 6.1 16 5 18 5c3.4 0 5.4 3.6 3.8 6.8C19.5 16.1 12 21 12 21z"/></svg> <span class="mono">oleh Noorpyz</span></footer>
+<script>
+const KEY='noorpyz_ai_studio';
+const STYLES={
+'manga-warna':{label:'Manga Warna',suffix:'vibrant manga illustration, bold ink outlines, halftone screentone, shonen composition'},
+'manga-bw':{label:'Manga B/W',suffix:'black and white manga, ink drawing, screentone shading, classic shonen'},
+'anime':{label:'Anime',suffix:'clean anime style, cel shading, studio quality'},
+'realistis':{label:'Realistis',suffix:'photorealistic, detailed, 8k'},
+'3d':{label:'3D',suffix:'3d render, octane, pixar style'},
+'pixel':{label:'Pixel',suffix:'pixel art, 16-bit'}
+};
+function loadStore(){try{const d=JSON.parse(localStorage.getItem(KEY))||{};return{library:Array.isArray(d.library)?d.library:[],planner:Array.isArray(d.planner)?d.planner:[]};}catch(e){return{library:[],planner:[]};}}
+function saveStore(){localStorage.setItem(KEY,JSON.stringify(store));}
+let store=loadStore();
+let currentStyle='manga-warna';
+let currentUrl='';
+let currentPrompt='';
+let currentW=1024,currentH=1024;
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+const tabs=document.querySelectorAll('.nav-tab');
+tabs.forEach(function(btn){btn.addEventListener('click',function(){tabs.forEach(function(b){b.classList.remove('active');});btn.classList.add('active');document.querySelectorAll('.panel').forEach(function(p){p.classList.add('hidden');});document.getElementById('panel-'+btn.dataset.tab).classList.remove('hidden');});});
+document.querySelectorAll('.style-chip').forEach(function(chip){chip.addEventListener('click',function(){document.querySelectorAll('.style-chip').forEach(function(c){c.classList.remove('active');});chip.classList.add('active');currentStyle=chip.dataset.style;});});
+const promptEl=document.getElementById('prompt');
+const loadingEl=document.getElementById('loading');
+const resultEl=document.getElementById('result');
+const resultImg=document.getElementById('resultImg');
+const resultPrompt=document.getElementById('resultPrompt');
+const downloadEl=document.getElementById('btnDownload');
+const errorEl=document.getElementById('renderError');
+const saveMsg=document.getElementById('saveMsg');
+function selectedAspect(){const r=document.querySelector('input[name="aspect"]:checked');return{w:parseInt(r.dataset.w,10),h:parseInt(r.dataset.h,10)};}
+function buildUrl(promptText,seed){const full=promptText+', '+STYLES[currentStyle].suffix;const a=selectedAspect();currentW=a.w;currentH=a.h;return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(full)+'?width='+a.w+'&height='+a.h+'&seed='+seed+'&nologo=true';}
+function renderImage(){const p=promptEl.value.trim();if(!p){alert('Tulis prompt dulu ya.');promptEl.focus();return;}currentPrompt=p;const seed=Math.floor(Math.random()*1000000);currentUrl=buildUrl(p,seed);errorEl.classList.add('hidden');resultEl.classList.add('hidden');saveMsg.classList.add('hidden');loadingEl.classList.remove('hidden');resultImg.onload=function(){loadingEl.classList.add('hidden');resultEl.classList.remove('hidden');resultPrompt.textContent=p+' — '+STYLES[currentStyle].label+' ('+currentW+'x'+currentH+')';downloadEl.href=currentUrl;};resultImg.onerror=function(){loadingEl.classList.add('hidden');errorEl.classList.remove('hidden');};resultImg.src=currentUrl;}
+document.getElementById('btnRender').addEventListener('click',renderImage);
+document.getElementById('btnRerender').addEventListener('click',renderImage);
+document.getElementById('btnSave').addEventListener('click',function(){if(!currentUrl){alert('Render gambar dulu.');return;}store.library.unshift({prompt:currentPrompt,style:STYLES[currentStyle].label,url:currentUrl,date:new Date().toLocaleString('id-ID')});saveStore();renderLibrary();saveMsg.classList.remove('hidden');});
+function renderLibrary(){const grid=document.getElementById('libraryGrid');const empty=document.getElementById('libraryEmpty');grid.innerHTML='';empty.classList.toggle('hidden',store.library.length>0);store.library.forEach(function(item,i){const card=document.createElement('div');card.className='lib-card';card.innerHTML='<img src="'+escapeHtml(item.url)+'" alt="'+escapeHtml(item.prompt)+'" class="lib-img"><div class="lib-body"><p>'+escapeHtml(item.prompt)+'</p><p class="lib-meta">'+escapeHtml(item.style||'')+' • '+escapeHtml(item.date||'')+'</p><button type="button" class="btn-danger">Hapus</button></div>';card.querySelector('img').addEventListener('click',function(){document.getElementById('viewerImg').src=item.url;document.getElementById('viewerCaption').textContent=item.prompt+' — '+(item.style||'');document.getElementById('viewer').classList.remove('hidden');});card.querySelector('.btn-danger').addEventListener('click',function(){store.library.splice(i,1);saveStore();renderLibrary();});grid.appendChild(card);});}
+document.getElementById('btnCloseViewer').addEventListener('click',function(){document.getElementById('viewer').classList.add('hidden');});
+document.getElementById('viewer').addEventListener('click',function(e){if(e.target===this){this.classList.add('hidden');}});
+function makeScript(){const title=document.getElementById('scriptTitle').value.trim()||'Topik video';const dur=document.getElementById('scriptDuration').value;const gaya=document.getElementById('scriptStyle').value;return 'JUDUL: '+title+'\nDURASI: '+dur+'\nGAYA: '+gaya+'\n\nHOOK (0-5 detik):\n"'+title+' — ini hal yang hampir semua orang lewatkan, dan di video ini kita bahas sampai tuntas."\n\nINTRO:\nHalo, selamat datang di channel ini. Hari ini kita bahas '+title+' dengan gaya '+gaya.toLowerCase()+', supaya mudah dipahami dan langsung bisa dipraktikkan.\n\nISI:\n1. Poin pertama: kenapa '+title+' itu penting dan apa yang perlu kamu tahu dari awal.\n2. Poin kedua: langkah atau contoh paling mudah untuk memahami '+title+'.\n3. Poin ketiga: kesalahan umum seputar '+title+' dan cara menghindarinya.\n\nPENUTUP / CTA:\nJadi, itu dia pembahasan '+title+'. Kalau video ini bermanfaat, jangan lupa like, komen pendapatmu, dan subscribe supaya tidak ketinggalan video berikutnya.';}
+document.getElementById('btnScript').addEventListener('click',function(){document.getElementById('scriptOutput').value=makeScript();document.getElementById('copyMsg').classList.add('hidden');});
+document.getElementById('btnCopyScript').addEventListener('click',async function(){const out=document.getElementById('scriptOutput');if(!out.value){alert('Buat script dulu.');return;}try{await navigator.clipboard.writeText(out.value);}catch(e){out.select();document.execCommand('copy');}document.getElementById('copyMsg').classList.remove('hidden');});
+function renderPlanner(){const list=document.getElementById('planList');const empty=document.getElementById('planEmpty');list.innerHTML='';empty.classList.toggle('hidden',store.planner.length>0);store.planner.forEach(function(item,i){const li=document.createElement('li');li.className='plan-item';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!item.done;cb.setAttribute('aria-label','Tandai selesai');cb.addEventListener('change',function(){item.done=cb.checked;saveStore();renderPlanner();});const span=document.createElement('span');span.className=item.done?'done':'';span.textContent=item.title+(item.date?' — '+item.date:'');const del=document.createElement('button');del.type='button';del.textContent='Hapus';del.className='btn-danger';del.style.marginTop='0';del.addEventListener('click',function(){store.planner.splice(i,1);saveStore();renderPlanner();});li.appendChild(cb);li.appendChild(span);li.appendChild(del);list.appendChild(li);});}
+document.getElementById('btnAddPlan').addEventListener('click',function(){const t=document.getElementById('planTitle').value.trim();const d=document.getElementById('planDate').value;if(!t){alert('Tulis judul video dulu.');return;}store.planner.push({title:t,date:d,done:false});saveStore();renderPlanner();document.getElementById('planTitle').value='';document.getElementById('planDate').value='';});
+renderLibrary();
+renderPlanner();
+</script>
+</body>
+</html>
