@@ -10,7 +10,8 @@ const SITEKEY='0x4AAAAAAAhUvTuTxLs2HYH4';
 const NODES=['https://sunny.imput.net','https://blossom.imput.net'];
 const TEST_URL='https://www.youtube.com/watch?v=dQw4w9WgXcQ';
 function log(m){const el=document.getElementById('log');el.textContent+='\n'+m;document.title=m.slice(0,80);}
-function onTurnstileLoad(){log('Turnstile dimuat. Origin: '+location.origin);try{turnstile.render('#widget',{sitekey:SITEKEY,callback:onToken,'error-callback':function(){log('GALAT Turnstile: widget error');},'expired-callback':function(){log('Token Turnstile kedaluwarsa, memuat ulang...');turnstile.reset();}});log('Widget Turnstile dirender.');}catch(e){log('GALAT render: '+e.message);}}
+function onTurnstileLoad(){log('Turnstile dimuat. Origin: '+location.origin);try{turnstile.render('#widget',{sitekey:SITEKEY,callback:onToken,'error-callback':function(){log('GALAT Turnstile: widget error');},'expired-callback':function(){log('Token Turnstile kedaluwarsa, memuat ulang...');turnstile.reset();}});log('Widget Turnstile dirender.');}catch(e){log('GALAT render: '+e.message);}
+try{turnstile.render('#widget-kontrol',{sitekey:'1x00000000000000000000AA',callback:function(t){log('KONTROL: token uji diterima. panjang='+t.length);},'error-callback':function(){log('KONTROL GALAT: widget error');}});log('Widget kontrol dirender.');}catch(e){log('KONTROL GALAT render: '+e.message);}}
 async function onToken(token){
  log('Token Turnstile diterima. panjang='+token.length+' awal='+token.slice(0,12));
  for(const node of NODES){
@@ -52,6 +53,9 @@ async function ujiUnduh(node,jwt){
 <h1>Uji Turnstile cobalt (sementara)</h1>
 <p>Halaman uji sementara untuk memeriksa apakah sitekey Turnstile imput.net berfungsi dari origin <code>pyz24.github.io</code>. Video uji: Rick Astley — Never Gonna Give You Up.</p>
 <div id="widget"></div>
+<h2>Kontrol (sitekey uji Cloudflare)</h2>
+<p>Jika widget kontrol ini berhasil memberi token, berarti Turnstile umumnya berfungsi dari origin ini — galat di atas khusus untuk sitekey imput.net.</p>
+<div id="widget-kontrol"></div>
 <p><button onclick="turnstile.reset()">Uji lagi (reset Turnstile)</button></p>
 <h2>Hasil</h2>
 <div id="hasil">(menunggu…)</div>
