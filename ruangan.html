@@ -647,7 +647,7 @@
 
           <div class="simple-card">
             <h2>Buat Jirayut di luar web ini</h2>
-            <p>Group chat web ini belum tersambung ke WhatsApp atau aplikasi chat lain, dan pesan di sini tersimpan di perangkat ini saja — belum sinkron antar-perangkat. Jadi kalau Jirayut belum buka web ini di perangkat yang sama, teruskan undangannya pakai tombol <strong>Salin Undangan</strong> di tab Token, lalu kirim ke dia lewat chat biasa.</p>
+            <p>Group chat web ini sekarang tersimpan di server bersama, jadi pesan di sini sinkron antar-perangkat — siapa pun yang membuka halaman ini melihat pesan yang sama. Tapi halaman ini belum tersambung ke WhatsApp atau aplikasi chat lain, jadi supaya Jirayut tahu, teruskan undangannya pakai tombol <strong>Salin Undangan</strong> di tab Token, lalu kirim ke dia lewat chat biasa.</p>
             <div class="btn-row">
               <button type="button" class="btn-ghost" id="btn-goto-token">Buka Tab Token</button>
               <button type="button" class="btn-ghost" id="btn-goto-chat">Lihat Tab Chat</button>
@@ -742,6 +742,35 @@
           try { localStorage.setItem(LS_KEY, JSON.stringify(list)); } catch (e) { /* penyimpanan tidak tersedia */ }
         }
 
+        /* Sinkron server (Supabase) — pesan ruangan yang sama di semua perangkat */
+        var SB_URL = "https://udajahmqhfynfgbclrsx.supabase.co";
+        var SB_KEY = "sb_publishable_aKyTvWR0VVYeWJHyMiB7TA_Ey8W5D5V";
+        var SB_ROOM = "ruangan-when-noorpyz";
+        var remoteMsgs = [];
+        function sbHeaders() {
+          return { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" };
+        }
+        function fetchRemote() {
+          fetch(SB_URL + "/rest/v1/messages?room=eq." + encodeURIComponent(SB_ROOM) + "&select=sender,recipient,body,created_at&order=id.asc", { headers: sbHeaders() })
+            .then(function (r) { return r.ok ? r.json() : []; })
+            .then(function (rows) {
+              if (Array.isArray(rows)) {
+                remoteMsgs = rows.map(function (x) {
+                  return { from: x.sender, to: x.recipient, text: x.body, ts: Date.parse(x.created_at) || 0, remote: true };
+                });
+                render();
+              }
+            })
+            .catch(function () { /* offline: tetap pakai pesan lokal */ });
+        }
+        function postRemote(m) {
+          fetch(SB_URL + "/rest/v1/messages", {
+            method: "POST",
+            headers: sbHeaders(),
+            body: JSON.stringify({ room: SB_ROOM, sender: m.from, recipient: m.to, body: m.text })
+          }).then(function () { fetchRemote(); }).catch(function () { /* dicoba lagi saat segar */ });
+        }
+
         var MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
         var fmtDay = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jakarta", day: "numeric", month: "numeric", year: "numeric" });
         var fmtClock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -777,7 +806,14 @@
 
         function render(scrollToBottom) {
           var mine = loadMine();
-          var all = SEED.concat(mine).sort(function (a, b) { return a.ts - b.ts; });
+          var pool = remoteMsgs.slice();
+          var localOnly = mine.filter(function (m) {
+            for (var i = 0; i < pool.length; i++) {
+              if (pool[i].from === m.from && pool[i].to === m.to && pool[i].text === m.text) { pool.splice(i, 1); return false; }
+            }
+            return true;
+          });
+          var all = SEED.concat(remoteMsgs).concat(localOnly).sort(function (a, b) { return a.ts - b.ts; });
           if (!all.length) {
             listEl.innerHTML = '<p class="empty-note">Belum ada pesan di ruangan ini.</p>';
           } else {
@@ -853,8 +889,10 @@
           var text = inpMsg.value.trim();
           if (!text) { inpMsg.focus(); return; }
           var mine = loadMine();
-          mine.push({ from: "when", to: selTo.value, text: text, ts: Date.now() });
+          var newMsg = { from: "when", to: selTo.value, text: text, ts: Date.now() };
+          mine.push(newMsg);
           saveMine(mine);
+          postRemote(newMsg);
           inpMsg.value = "";
           render(true);
           toast("Pesan terkirim sebagai when");
@@ -1060,8 +1098,10 @@
         }
         function postToGroup(text, statusId, okMsg) {
           var mine = loadMine();
-          mine.push({ from: "when", to: "semua", text: text, ts: Date.now() });
+          var grpMsg = { from: "when", to: "semua", text: text, ts: Date.now() };
+          mine.push(grpMsg);
           saveMine(mine);
+          postRemote(grpMsg);
           render(true);
           if (statusId) showStatus(statusId, okMsg + " Buka tab Chat buat melihatnya.");
           toast(okMsg);
@@ -1099,6 +1139,8 @@
         renderToken();
         renderPeers();
         render();
+        fetchRemote();
+        setInterval(fetchRemote, 8000);
       })();
     </script>
   </body>
